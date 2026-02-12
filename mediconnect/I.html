@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediConnect Login</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<style>
+
+body{
+    background-image: url(7283494.jpg);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    margin:0;
+}
+
+/* ✅ CENTER PERFECTLY */
+.container{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+/* ✅ PROFESSIONAL LOGIN BOX */
+form{
+    background:#8DDFCB;
+    display:flex;
+    flex-direction:column;
+    padding:40px;
+    width:400px;
+    border-radius:12px;
+    box-shadow:0px 8px 25px rgba(0,0,0,0.2);
+}
+
+#ff{
+    text-align:center;
+    margin-bottom:20px;
+    font-size:28px;
+}
+
+/* INPUT */
+form input{
+    border:0;
+    margin:10px 0;
+    padding:15px;
+    outline:none;
+    background:#fff0f5;
+    font-size:16px;
+    border-radius:6px;
+}
+
+/* BUTTON */
+form button{
+    padding:14px;
+    background:#ff5361;
+    color:white;
+    font-size:18px;
+    border:0;
+    cursor:pointer;
+    margin-top:15px;
+    border-radius:25px;
+    transition:0.3s;
+}
+
+form button:hover{
+    background:#e13b48;
+}
+
+/* LINK */
+.register-link{
+    text-align:center;
+    margin-top:15px;
+}
+
+.register-link a{
+    text-decoration:none;
+    color:#04364a;
+    font-weight:bold;
+}
+
+.register-link a:hover{
+    text-decoration:underline;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    
+    <form action="login.php" method="POST">
+
+        <h1 id="ff">LOGIN</h1>
+
+        <input
+            type="email"
+            name="email"
+            placeholder="Enter Email"
+            required
+        >
+
+        <input
+            type="password"
+            name="password"
+            placeholder="Enter Password"
+            required
+        >
+
+        <button type="submit">Login</button>
+
+        <div class="register-link">
+            <p>Not registered?</p>
+            <a href="signup.html">Create Account</a>
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>

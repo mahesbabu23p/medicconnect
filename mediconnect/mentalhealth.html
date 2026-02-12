@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MediConnect - Mental Health</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+body{
+background-color:#b6fffa;
+}
+
+#nav{
+background-color:#04364a !important;
+}
+
+.paa{
+font-family:'Dancing Script', cursive;
+font-weight:600;
+font-size:20px;
+margin:10px;
+}
+
+section{
+margin:20px;
+padding:20px;
+background-color:#d2e0fb;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+border-radius:8px;
+}
+
+#quiz-container{
+text-align:center;
+font-size:20px;
+}
+
+label{
+display:block;
+margin:6px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ✅ PERFECT NAVBAR -->
+<nav class="navbar navbar-expand-lg" id="nav">
+
+<div class="container-fluid">
+
+<a class="navbar-brand text-light fw-bold" href="home.html">
+MediConnect
+</a>
+
+<button class="navbar-toggler bg-light"
+data-bs-toggle="collapse"
+data-bs-target="#navMenu">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="navMenu">
+
+<ul class="navbar-nav me-auto">
+
+<li class="nav-item">
+<a class="nav-link text-light" href="home.html">Home</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link text-light" href="doctor.html">Doctor</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link text-light" href="community.html">Community</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link text-light" href="emergency.html">Emergency</a>
+</li>
+
+</ul>
+
+<a href="I.html" class="btn btn-primary me-2">Login</a>
+<a href="signup.html" class="btn btn-success">Signup</a>
+
+</div>
+</div>
+</nav>
+
+
+
+<!-- INTRO -->
+<section>
+
+<h2 class="text-center">Welcome to Your Mental Health Hub</h2>
+
+<p class="paa">
+Your source for information, support, and wellness. We provide resources
+to help you navigate your journey towards mental well-being.
+</p>
+
+</section>
+
+
+
+<!-- QUIZ -->
+<section>
+
+<h2 class="text-center">Mental Health Quiz</h2>
+
+<div id="quiz-container"></div>
+
+<div id="result-container" style="display:none;">
+<h3>Your Mental Health Assessment</h3>
+<p id="result-message"></p>
+<p id="resources-message"></p>
+</div>
+
+<button id="start-quiz" class="btn btn-success d-block mx-auto">
+Start Quiz
+</button>
+
+</section>
+
+
+
+<!-- STORIES -->
+<section>
+
+<h2>Personal Stories</h2>
+
+<p>
+Discover inspiring journeys of individuals who faced mental health
+challenges and emerged stronger.
+</p>
+
+</section>
+
+
+
+<script>
+
+const questions=[
+"How often do you feel overwhelmed?",
+"Do you experience sleep issues?",
+"Do you feel fatigued?",
+"How often do you feel sad?",
+"How is your stress level?"
+];
+
+function displayQuestions(){
+
+const container=document.getElementById('quiz-container');
+container.innerHTML="";
+
+questions.forEach((q,i)=>{
+
+const div=document.createElement('div');
+
+div.innerHTML=`
+<p>${i+1}. ${q}</p>
+
+<label><input type="radio" name="q${i}" value="0"> Not at all</label>
+<label><input type="radio" name="q${i}" value="1"> Sometimes</label>
+<label><input type="radio" name="q${i}" value="2"> Often</label>
+<label><input type="radio" name="q${i}" value="3"> Always</label>
+`;
+
+container.appendChild(div);
+
+});
+
+const btn=document.createElement('button');
+btn.innerText="Submit";
+btn.className="btn btn-primary mt-3";
+btn.onclick=showResults;
+
+container.appendChild(btn);
+
+}
+
+
+function showResults(){
+
+let score=0;
+
+questions.forEach((_,i)=>{
+
+const ans=document.querySelector(`input[name="q${i}"]:checked`);
+
+if(ans) score+=parseInt(ans.value);
+
+});
+
+let msg="";
+let res="";
+
+if(score<=5){
+msg="Your mental health seems good.";
+res="Maintain your healthy lifestyle!";
+}
+else if(score<=10){
+msg="Mild stress detected.";
+res="Try relaxation techniques.";
+}
+else{
+msg="High stress detected.";
+res="Consider talking to a professional.";
+}
+
+document.getElementById('quiz-container').style.display="none";
+
+document.getElementById('result-container').style.display="block";
+
+document.getElementById('result-message').innerText=msg;
+document.getElementById('resources-message').innerText=res;
+
+}
+
+document.getElementById('start-quiz').onclick=displayQuestions;
+
+</script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

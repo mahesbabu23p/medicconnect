@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Emergency Services</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+body{
+background:#b6fffa;
+font-family:'Nunito',sans-serif;
+}
+
+#nav{
+background:#04364a !important;
+}
+
+h1{
+text-align:center;
+color:#04364a;
+margin:25px 0;
+font-family:'Bebas Neue',sans-serif;
+}
+
+/* TABLE */
+
+table{
+width:90%;
+margin:auto;
+border-collapse:collapse;
+background:white;
+border-radius:10px;
+overflow:hidden;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+th,td{
+padding:12px;
+border-bottom:1px solid #ddd;
+text-align:center;
+}
+
+th{
+background:#04364a;
+color:white;
+}
+
+tr:hover{
+background:#f1f7ff;
+cursor:pointer;
+}
+
+img.flag{
+width:40px;
+}
+
+/* FIRST AID */
+
+#firstAidTips{
+max-width:900px;
+margin:40px auto;
+background:white;
+padding:25px;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.firstAidTip{
+margin-bottom:30px;
+}
+
+.firstAidTip img{
+width:100%;
+max-height:250px;
+object-fit:cover;
+border-radius:8px;
+margin-top:10px;
+}
+
+</style>
+
+
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito&display=swap" rel="stylesheet">
+
+</head>
+
+
+
+<body>
+
+<!-- ✅ FIXED NAVBAR -->
+<nav class="navbar navbar-expand-lg" id="nav">
+
+<div class="container-fluid">
+
+<a class="navbar-brand text-light fw-bold" href="I.html">
+MediConnect
+</a>
+
+<button class="navbar-toggler"
+data-bs-toggle="collapse"
+data-bs-target="#navbars">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="navbars">
+
+<ul class="navbar-nav me-auto">
+
+<li class="nav-item">
+<a class="nav-link text-light" href="I.html">Home</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link text-light" href="about.html">About</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link text-light" href="doctor.html">Doctor</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link text-light" href="community.html">Community</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link text-light" href="mentalhealth.html">Mental Health</a>
+</li>
+
+</ul>
+
+<a href="I.html" class="btn btn-primary me-2">
+Login
+</a>
+
+<a href="signup.html" class="btn btn-success">
+SignUp
+</a>
+
+</div>
+</div>
+</nav>
+
+
+
+<h1>Emergency Numbers</h1>
+
+<table>
+
+<thead>
+<tr>
+<th>Country</th>
+<th>Flag</th>
+<th>Emergency</th>
+<th>Ambulance</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr onclick="showMessage('United States','911','911')">
+<td>USA</td>
+<td><img class="flag" src="https://upload.wikimedia.org/wikipedia/en/a/a4/Flag_of_the_United_States.svg"></td>
+<td>911</td>
+<td>911</td>
+</tr>
+
+<tr onclick="showMessage('United Kingdom','999','999')">
+<td>UK</td>
+<td><img class="flag" src="https://upload.wikimedia.org/wikipedia/en/a/ae/Flag_of_the_United_Kingdom.svg"></td>
+<td>999</td>
+<td>999</td>
+</tr>
+
+<tr onclick="showMessage('India','112','108')">
+<td>India</td>
+<td><img class="flag" src="https://upload.wikimedia.org/wikipedia/en/4/41/Flag_of_India.svg"></td>
+<td>112</td>
+<td>108</td>
+</tr>
+
+</tbody>
+
+</table>
+
+
+
+<h1>First Aid Tips</h1>
+
+<div id="firstAidTips">
+
+<div class="firstAidTip">
+<h4>CPR</h4>
+<p>Perform chest compressions if someone is unconscious and not breathing.</p>
+<img src="https://images.unsplash.com/photo-1622551546704-36926ae49878">
+</div>
+
+<div class="firstAidTip">
+<h4>Choking</h4>
+<p>Use the Heimlich maneuver to clear the airway.</p>
+<img src="https://images.unsplash.com/photo-1584515933487-779824d29309">
+</div>
+
+<div class="firstAidTip">
+<h4>Burns</h4>
+<p>Cool burns under running water and seek medical help for severe injuries.</p>
+<img src="https://images.unsplash.com/photo-1603398938378-e54eab446dde">
+</div>
+
+</div>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+
+<script>
+
+function showMessage(country, emergency, ambulance){
+
+alert(`Emergency Numbers for ${country}
+
+Emergency: ${emergency}
+Ambulance: ${ambulance}`);
+
+}
+
+</script>
+
+</body>
+</html>

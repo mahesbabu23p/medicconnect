@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Medication Tracker</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+body{
+background:#b6fffa;
+font-family:'Nunito',sans-serif;
+}
+
+#nav{
+background:#04364a !important;
+}
+
+.medication-tracker{
+max-width:850px;
+margin:40px auto;
+padding:25px;
+background:#d2e0fb;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+h2{
+text-align:center;
+margin-bottom:20px;
+color:#04364a;
+}
+
+form{
+display:grid;
+gap:10px;
+}
+
+input{
+padding:10px;
+border-radius:5px;
+border:1px solid #ccc;
+}
+
+button{
+background:#04364a;
+color:white;
+border:none;
+padding:10px;
+border-radius:6px;
+cursor:pointer;
+}
+
+button:hover{
+background:#022433;
+}
+
+table{
+width:100%;
+margin-top:20px;
+border-collapse:collapse;
+}
+
+th,td{
+padding:10px;
+text-align:center;
+border:1px solid #ddd;
+}
+
+th{
+background:#04364a;
+color:white;
+}
+
+#streak-counter{
+margin-top:20px;
+font-size:18px;
+text-align:center;
+}
+
+</style>
+
+<link href="https://fonts.googleapis.com/css2?family=Nunito&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<!-- ✅ FIXED NAVBAR -->
+<nav class="navbar navbar-expand-lg" id="nav">
+<div class="container-fluid">
+
+<a class="navbar-brand text-light fw-bold" href="I.html">
+MediConnect
+</a>
+
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navMenu">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="navMenu">
+
+<ul class="navbar-nav me-auto">
+
+<li class="nav-item">
+<a class="nav-link text-light" href="I.html">Home</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link text-light" href="about.html">About</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link text-light" href="doctor.html">Doctor</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link text-light" href="community.html">Community</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link text-light" href="mentalhealth.html">Mental Health</a>
+</li>
+
+</ul>
+
+<a href="I.html" class="btn btn-primary me-2">Login</a>
+<a href="signup.html" class="btn btn-success">SignUp</a>
+
+</div>
+</div>
+</nav>
+
+
+<!-- ✅ TRACKER -->
+<div class="medication-tracker">
+
+<h2>Medication Entry</h2>
+
+<form id="medication-form">
+
+<label>Medication Name</label>
+<input type="text" id="medication-name" required>
+
+<label>Dosage</label>
+<input type="text" id="dosage" required>
+
+<label>Frequency per Day</label>
+<input type="number" id="frequency-per-day" min="1" required>
+
+<label>Start Date</label>
+<input type="date" id="start-date" required>
+
+<label>End Date</label>
+<input type="date" id="end-date" required>
+
+<button type="button" onclick="addMedication()">Add Medication</button>
+
+</form>
+
+
+<h2>Medication History</h2>
+
+<table id="medication-history"></table>
+
+<div id="streak-counter">
+Current Streak: <span id="streak">0</span>
+</div>
+
+</div>
+
+
+<script>
+
+let medicationHistory=[];
+let currentStreak=0;
+
+function addMedication(){
+
+const name=document.getElementById('medication-name').value;
+const dosage=document.getElementById('dosage').value;
+const freq=document.getElementById('frequency-per-day').valueAsNumber;
+const start=document.getElementById('start-date').value;
+const end=document.getElementById('end-date').value;
+
+const entry={
+name,
+dosage,
+frequencyPerDay:freq,
+startDate:start,
+endDate:end,
+takenSlots:Array(freq).fill(false)
+};
+
+medicationHistory.push(entry);
+
+updateMedicationHistoryTable();
+document.getElementById('medication-form').reset();
+updateStreak();
+}
+
+function updateMedicationHistoryTable(){
+
+const table=document.getElementById('medication-history');
+table.innerHTML='';
+
+const headers=['Medication','Dosage','Frequency','Start','End','Taken'];
+
+const headerRow=table.insertRow();
+
+headers.forEach(text=>{
+const th=document.createElement('th');
+th.textContent=text;
+headerRow.appendChild(th);
+});
+
+medicationHistory.forEach((entry,medIndex)=>{
+
+const row=table.insertRow();
+
+row.insertCell().textContent=entry.name;
+row.insertCell().textContent=entry.dosage;
+row.insertCell().textContent=entry.frequencyPerDay;
+row.insertCell().textContent=entry.startDate;
+row.insertCell().textContent=entry.endDate;
+
+const action=row.insertCell();
+
+entry.takenSlots.forEach((taken,slotIndex)=>{
+
+const checkbox=document.createElement('input');
+checkbox.type='checkbox';
+checkbox.checked=taken;
+
+checkbox.addEventListener('change',()=>{
+updateTakenStatus(medIndex,slotIndex,checkbox.checked);
+});
+
+action.appendChild(checkbox);
+});
+
+});
+}
+
+function updateTakenStatus(medIndex,slotIndex,isChecked){
+medicationHistory[medIndex].takenSlots[slotIndex]=isChecked;
+updateMedicationHistoryTable();
+updateStreak();
+}
+
+function updateStreak(){
+
+const tookToday=medicationHistory.some(entry =>
+entry.takenSlots.some(slot=>slot)
+);
+
+currentStreak=tookToday ? currentStreak+1 : 0;
+
+document.getElementById('streak').textContent=currentStreak;
+}
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
